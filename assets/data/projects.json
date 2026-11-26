@@ -10,11 +10,35 @@
             "PostgreSQL",
             "YOLO11m",
             "FastAPI",
-            "Docker",
-            "AI"
+            "Docker"
         ],
-        "images": 10,
-        "cover": 1
+        "images": 9,
+        "cover": 1,
+        "coverFile": "carinsight-01.webp",
+        "gallery": [
+            "carinsight-01.webp",
+            "carinsight-02.webp",
+            "carinsight-03.webp",
+            "carinsight-04.webp",
+            "carinsight-05.webp",
+            "carinsight-06.webp",
+            "carinsight-07.webp",
+            "carinsight-08.webp",
+            "carinsight-09.webp"
+        ],
+        "full": {
+            "file": "carinsight-10.webp",
+            "title": "Полная страница CarInSight",
+            "description": "Полный лендинг платформы: оффер, приёмка автомобиля, сценарий работы, статистика, отзывы партнёров, FAQ и форма связи.",
+            "bullets": [
+                "Лендинг и оффер",
+                "Как проходит приёмка",
+                "Отзывы партнёров",
+                "FAQ и контакты"
+            ],
+            "width": 1440,
+            "height": 8793
+        }
     },
     {
         "slug": "dataprotect",
@@ -27,11 +51,21 @@
             "MySQL",
             "OpenSSL",
             "AES-256",
-            "RSA",
-            "Security"
+            "RSA"
         ],
         "images": 7,
-        "cover": 2
+        "cover": 1,
+        "coverFile": "dataprotect-02.webp",
+        "gallery": [
+            "dataprotect-01.webp",
+            "dataprotect-02.webp",
+            "dataprotect-03.webp",
+            "dataprotect-04.webp",
+            "dataprotect-05.webp",
+            "dataprotect-06.webp",
+            "dataprotect-07.webp"
+        ],
+        "full": null
     },
     {
         "slug": "rzd",
@@ -46,8 +80,30 @@
             "Bootstrap 5",
             "Chart.js"
         ],
-        "images": 7,
-        "cover": 2
+        "images": 6,
+        "cover": 1,
+        "coverFile": "rzd-cover.webp",
+        "gallery": [
+            "rzd-01.webp",
+            "rzd-03.webp",
+            "rzd-04.webp",
+            "rzd-05.webp",
+            "rzd-06.webp",
+            "rzd-07.webp"
+        ],
+        "full": {
+            "file": "rzd-02.webp",
+            "title": "Полная страница Service Desk РЖД",
+            "description": "Лендинг сервиса и рабочий экран: статистика заявок, возможности системы, процесс работы, последние обращения и панель действий.",
+            "bullets": [
+                "Лендинг и статистика",
+                "Возможности системы",
+                "Процесс работы",
+                "Последние заявки"
+            ],
+            "width": 1920,
+            "height": 4926
+        }
     },
     {
         "slug": "istanbul",
@@ -62,8 +118,30 @@
             "Schema.org",
             "SEO"
         ],
-        "images": 7,
-        "cover": 1
+        "images": 6,
+        "cover": 1,
+        "coverFile": "istanbul-01.webp",
+        "gallery": [
+            "istanbul-01.webp",
+            "istanbul-02.webp",
+            "istanbul-03.webp",
+            "istanbul-04.webp",
+            "istanbul-06.webp",
+            "istanbul-07.webp"
+        ],
+        "full": {
+            "file": "istanbul-05.webp",
+            "title": "Полная страница «Истанбул»",
+            "description": "Полный лендинг ресторана: атмосфера, интерьер, меню, рекомендации, FAQ, отзывы, доставка и две точки на карте.",
+            "bullets": [
+                "Атмосфера и интерьер",
+                "Меню и рекомендации",
+                "Отзывы и FAQ",
+                "Доставка и адреса"
+            ],
+            "width": 1440,
+            "height": 11879
+        }
     },
     {
         "slug": "chernika",
@@ -78,8 +156,31 @@
             "JavaScript",
             "CSS Grid"
         ],
-        "images": 8,
-        "cover": 1
+        "images": 7,
+        "cover": 1,
+        "coverFile": "chernika-01.webp",
+        "gallery": [
+            "chernika-01.webp",
+            "chernika-02.webp",
+            "chernika-03.webp",
+            "chernika-04.webp",
+            "chernika-05.webp",
+            "chernika-06.webp",
+            "chernika-08.webp"
+        ],
+        "full": {
+            "file": "chernika-07.webp",
+            "title": "Полная страница «Черники»",
+            "description": "Полная главная кафе: атмосфера, преимущества, бестселлеры меню, онлайн-бронирование, контакты и футер.",
+            "bullets": [
+                "Главная и преимущества",
+                "Меню",
+                "Онлайн-бронь",
+                "Контакты"
+            ],
+            "width": 1440,
+            "height": 4312
+        }
     },
     {
         "slug": "portfolio-site",
@@ -94,8 +195,31 @@
             "JSON-LD",
             "GitHub Pages"
         ],
-        "images": 8,
-        "cover": 1
+        "images": 7,
+        "cover": 1,
+        "coverFile": "portfolio-site-01.webp",
+        "gallery": [
+            "portfolio-site-01.webp",
+            "portfolio-site-02.webp",
+            "portfolio-site-03.webp",
+            "portfolio-site-04.webp",
+            "portfolio-site-05.webp",
+            "portfolio-site-06.webp",
+            "portfolio-site-08.webp"
+        ],
+        "full": {
+            "file": "portfolio-site-07.webp",
+            "title": "Полная страница опубликованного портфолио",
+            "description": "Скриншот рабочей версии сайта: главная, обо мне, кейсы, услуги, калькулятор, отзывы, процесс, FAQ и контакты. Версия на момент подготовки кейса.",
+            "bullets": [
+                "Главная и обо мне",
+                "Кейсы и услуги",
+                "Калькулятор",
+                "Отзывы и контакты"
+            ],
+            "width": 1440,
+            "height": 9878
+        }
     },
     {
         "slug": "visitka",
@@ -111,7 +235,17 @@
             "JavaScript"
         ],
         "images": 6,
-        "cover": 1
+        "cover": 1,
+        "coverFile": "visitka-01.webp",
+        "gallery": [
+            "visitka-01.webp",
+            "visitka-02.webp",
+            "visitka-03.webp",
+            "visitka-04.webp",
+            "visitka-05.webp",
+            "visitka-06.webp"
+        ],
+        "full": null
     },
     {
         "slug": "skazka",
@@ -124,27 +258,63 @@
             "CSS3",
             "JavaScript",
             "PHP",
-            "WebGL",
-            "SEO"
+            "WebGL"
         ],
-        "images": 6,
-        "cover": 1
+        "images": 5,
+        "cover": 1,
+        "coverFile": "skazka-01.webp",
+        "gallery": [
+            "skazka-01.webp",
+            "skazka-02.webp",
+            "skazka-03.webp",
+            "skazka-05.webp",
+            "skazka-06.webp"
+        ],
+        "full": {
+            "file": "skazka-04.webp",
+            "title": "Полная страница «Сказки здесь»",
+            "description": "Полный лендинг новогодних услуг: оффер, галерея, программы, преимущества, форма брони и футер.",
+            "bullets": [
+                "Первый экран",
+                "Галерея",
+                "Программы и цены",
+                "Форма брони"
+            ],
+            "width": 1440,
+            "height": 6021
+        }
     },
     {
         "slug": "dezpro",
         "title": "Дез-Про",
         "description": "Сайт службы дезинфекции, дезинсекции и дератизации",
         "task": "Разработать продающий многостраничный сайт для службы дезинфекции, дезинсекции и дератизации в Самаре. Нужна адаптивная вёрстка, онлайн-калькулятор стоимости, переключение тарифов для физических и юридических лиц, формы заявок и SEO-оптимизация.",
-        "solution": "Создан полноценный сайт на чистом HTML/CSS/JS: главная страница с hero-формой быстрого заказа, пошаговый калькулятор стоимости по площади и типу объекта, переключатель аудитории (физлица / юрлица), страницы услуг, цен, FAQ, контактов и политики. Реализованы анимации, cookie-виджет, валидация форм, мобильное меню, частицы на canvas и микроразметка Schema.org для локального бизнеса.",
+        "solution": "Создан полноценный сайт на чистом HTML/CSS/JS: главная страница с hero-формой быстрого заказа, пошаговый калькулятор стоимости по площади и типу объекта, переключатель аудитории, страницы услуг, цен, FAQ, контактов и политики. Реализованы анимации, cookie-виджет, валидация форм, мобильное меню, частицы на canvas и микроразметка Schema.org.",
         "tags": [
             "HTML/CSS",
             "JavaScript",
             "Landing Page",
             "Calculator",
-            "SEO",
-            "Schema.org"
+            "SEO"
         ],
         "images": 13,
-        "cover": 1
+        "cover": 1,
+        "coverFile": "dezpro-01.webp",
+        "gallery": [
+            "dezpro-01.webp",
+            "dezpro-02.webp",
+            "dezpro-03.webp",
+            "dezpro-04.webp",
+            "dezpro-05.webp",
+            "dezpro-06.webp",
+            "dezpro-07.webp",
+            "dezpro-08.webp",
+            "dezpro-09.webp",
+            "dezpro-10.webp",
+            "dezpro-11.webp",
+            "dezpro-12.webp",
+            "dezpro-13.webp"
+        ],
+        "full": null
     }
 ]
