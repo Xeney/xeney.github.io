@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initCursor();
     initMobileMenu();
+    initHeaderMenus();
     initHeaderScroll();
     initSmoothScroll();
     initScrollTop();
@@ -124,6 +125,90 @@ function initCursor() {
 }
 
 // ========================================
+// HEADER DROPDOWNS
+// ========================================
+function closeHeaderDropdowns(except) {
+    document.querySelectorAll('.header .nav-dropdown.is-open').forEach((dropdown) => {
+        if (dropdown === except) return;
+        dropdown.classList.remove('is-open');
+        const toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        if (panel) panel.setAttribute('aria-hidden', 'true');
+    });
+}
+
+function initHeaderMenus() {
+    const dropdowns = Array.from(document.querySelectorAll('.header .nav-dropdown'));
+    if (!dropdowns.length) return;
+    
+    const closeDropdown = (dropdown) => {
+        dropdown.classList.remove('is-open');
+        const toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        if (panel) panel.setAttribute('aria-hidden', 'true');
+    };
+    
+    const openDropdown = (dropdown) => {
+        closeHeaderDropdowns(dropdown);
+        dropdown.classList.add('is-open');
+        const toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        if (panel) panel.setAttribute('aria-hidden', 'false');
+    };
+    
+    dropdowns.forEach((dropdown) => {
+        const toggle = dropdown.querySelector('.nav-dropdown-toggle');
+        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        if (!toggle || !panel) return;
+        
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (dropdown.classList.contains('is-open')) {
+                closeDropdown(dropdown);
+            } else {
+                openDropdown(dropdown);
+            }
+        });
+        
+        panel.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => closeDropdown(dropdown));
+        });
+        
+        dropdown.addEventListener('focusout', () => {
+            window.setTimeout(() => {
+                if (!dropdown.contains(document.activeElement)) {
+                    closeDropdown(dropdown);
+                }
+            }, 0);
+        });
+    });
+    
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.header .nav-dropdown')) {
+            closeHeaderDropdowns();
+        }
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const openDropdown = document.querySelector('.header .nav-dropdown.is-open');
+        if (!openDropdown) return;
+        const toggle = openDropdown.querySelector('.nav-dropdown-toggle');
+        closeDropdown(openDropdown);
+        if (toggle && window.matchMedia('(min-width: 1025px)').matches) {
+            toggle.focus();
+        }
+    });
+    
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', () => {
+        closeHeaderDropdowns();
+    });
+}
+
+// ========================================
 // MOBILE MENU
 // ========================================
 function initMobileMenu() {
@@ -132,33 +217,69 @@ function initMobileMenu() {
     
     if (!menuToggle || !nav) return;
     
-    menuToggle.addEventListener('click', () => {
-        const isActive = nav.classList.toggle('active');
-        menuToggle.classList.toggle('active');
+    const setMenuState = (open) => {
+        nav.classList.toggle('active', open);
+        menuToggle.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+        document.body.style.overflow = open ? 'hidden' : '';
         
-        if (isActive) {
-            window.scrollTo(0, 0);
-            setTimeout(() => {
-                document.body.style.overflow = 'hidden';
-            }, 350);
-        } else {
-            document.body.style.overflow = '';
+        if (!open) {
+            closeHeaderDropdowns();
+        }
+    };
+    
+    menuToggle.addEventListener('click', () => {
+        const willOpen = !nav.classList.contains('active');
+        setMenuState(willOpen);
+        
+        if (willOpen) {
+            const firstLink = nav.querySelector('a[href]');
+            if (firstLink) {
+                window.requestAnimationFrame(() => firstLink.focus());
+            }
         }
     });
     
-    const closeMenu = () => {
-        nav.classList.remove('active');
-        menuToggle.classList.remove('active');
-        document.body.style.overflow = '';
-    };
-    
-    nav.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', closeMenu);
+    nav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
     });
     
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && nav.classList.contains('active')) {
-            closeMenu();
+            setMenuState(false);
+            menuToggle.focus();
+            return;
+        }
+        
+        if (e.key !== 'Tab' || !nav.classList.contains('active')) return;
+        
+        const logo = document.querySelector('.header .logo');
+        const navFocusables = Array.from(nav.querySelectorAll('a[href], button:not([disabled])'))
+            .filter((el) => el.getClientRects().length > 0);
+        const focusables = [logo, ...navFocusables, menuToggle].filter((el) => el && el.getClientRects().length > 0);
+        
+        if (!focusables.length) return;
+        
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const current = document.activeElement;
+        
+        if (!focusables.includes(current)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && current === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && current === last) {
+            e.preventDefault();
+            first.focus();
+        }
+    });
+    
+    window.matchMedia('(max-width: 1024px)').addEventListener('change', (e) => {
+        if (!e.matches) {
+            setMenuState(false);
         }
     });
 }
