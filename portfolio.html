@@ -14,14 +14,14 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="src/styles/main.css?v=20261127-3" as="style">
+    <link rel="preload" href="src/styles/main.css?v=20261127-4" as="style">
     <link rel="preload" href="logo.png" as="image">
     <link href="https://fonts.cdnfonts.com/css/soyuz-grotesk" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="src/styles/main.css?v=20261127-3">
+    <link rel="stylesheet" href="src/styles/main.css?v=20261127-4">
     
     <link rel="icon" href="./logo.png" type="image/png">
     <link rel="apple-touch-icon" href="./logo.png">
@@ -83,12 +83,12 @@
             {
                 "@type": "Question",
                 "name": "Сколько стоит разработка сайта или бота?",
-                "acceptedAnswer": {"@type": "Answer", "text": "Стоимость зависит от сложности проекта. Сайт-визитка — от 5 000 ₽, Landing Page — от 5 000 ₽, корпоративный сайт — от 5 000 ₽, чат-бот Telegram — от 3 000 ₽, интернет-магазин — от 15 000 ₽. Разработка на заказ — от 1 000 ₽/час. Точная цена после обсуждения задач."}
+                "acceptedAnswer": {"@type": "Answer", "text": "Стоимость зависит от сложности проекта. Сайт-визитка — от 5 000 ₽, Продающая страница — от 5 000 ₽, корпоративный сайт — от 5 000 ₽, чат-бот Telegram — от 3 000 ₽, интернет-магазин — от 15 000 ₽. Разработка на заказ — от 1 000 ₽/час. Точная цена после обсуждения задач."}
             },
             {
                 "@type": "Question",
                 "name": "Какие сроки разработки?",
-                "acceptedAnswer": {"@type": "Answer", "text": "Landing Page — 3-5 дней, чат-бот — 5-7 дней, сайт-визитка — 5-7 дней, интернет-магазин — 14-21 день. Сроки могут меняться в зависимости от сложности и правок."}
+                "acceptedAnswer": {"@type": "Answer", "text": "Продающая страница — 3-5 дней, чат-бот — 5-7 дней, сайт-визитка — 5-7 дней, интернет-магазин — 14-21 день. Сроки могут меняться в зависимости от сложности и правок."}
             },
             {
                 "@type": "Question",
@@ -156,19 +156,31 @@
                                 <p class="services-menu__label">Сайты</p>
                                 <div class="services-menu__list">
                                     <a href="landing-page.html" class="services-menu__item">
-                                        <span class="services-menu__title">Landing Page</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Продающая страница</span>
+                                            <span class="services-menu__desc">Сайт под рекламу и заявки</span>
+                                        </span>
                                         <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
                                     <a href="sayt-vizitka.html" class="services-menu__item">
-                                        <span class="services-menu__title">Сайт-визитка</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Сайт-визитка</span>
+                                            <span class="services-menu__desc">Коротко о компании и услугах</span>
+                                        </span>
                                         <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#corporate" class="services-menu__item">
-                                        <span class="services-menu__title">Корпоративный сайт</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Корпоративный сайт</span>
+                                            <span class="services-menu__desc">Услуги, кейсы и админка</span>
+                                        </span>
                                         <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#shop" class="services-menu__item">
-                                        <span class="services-menu__title">Интернет-магазин</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Интернет-магазин</span>
+                                            <span class="services-menu__desc">Каталог, корзина и оплата</span>
+                                        </span>
                                         <span class="services-menu__meta">от 15 000 ₽</span>
                                     </a>
                                 </div>
@@ -177,15 +189,24 @@
                                 <p class="services-menu__label">Разработка</p>
                                 <div class="services-menu__list">
                                     <a href="razrabotka-saytov-samara.html#bots" class="services-menu__item">
-                                        <span class="services-menu__title">Telegram-боты</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Telegram-боты</span>
+                                            <span class="services-menu__desc">Заявки и автоматизация в Telegram</span>
+                                        </span>
                                         <span class="services-menu__meta">от 3 000 ₽</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#custom" class="services-menu__item">
-                                        <span class="services-menu__title">Backend и API</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Backend и API</span>
+                                            <span class="services-menu__desc">API, базы данных и CRM</span>
+                                        </span>
                                         <span class="services-menu__meta">от 1 000 ₽/час</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#prices" class="services-menu__item">
-                                        <span class="services-menu__title">Доработка сайта</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Доработка сайта</span>
+                                            <span class="services-menu__desc">Дизайн, адаптив и правки</span>
+                                        </span>
                                         <span class="services-menu__meta">от 1 000 ₽</span>
                                     </a>
                                 </div>
@@ -547,7 +568,7 @@
                         </button>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                <p>Стоимость зависит от сложности проекта. Сайт-визитка — от 5 000₽, Landing Page — от 5 000₽, корпоративный сайт — от 5 000₽, чат-бот Telegram — от 3 000₽, интернет-магазин — от 15 000₽. Разработка на заказ — от 1 000₽/час. Точная цена после обсуждения задач.</p>
+                                <p>Стоимость зависит от сложности проекта. Сайт-визитка — от 5 000₽, Продающая страница — от 5 000₽, корпоративный сайт — от 5 000₽, чат-бот Telegram — от 3 000₽, интернет-магазин — от 15 000₽. Разработка на заказ — от 1 000₽/час. Точная цена после обсуждения задач.</p>
                             </div>
                         </div>
                     </article>
@@ -563,7 +584,7 @@
                         </button>
                         <div class="faq-answer">
                             <div class="faq-answer-inner">
-                                <p>Landing Page — 3-5 дней, Чат-бот — 5-7 дней, сайт-визитка — 5-7 дней, интернет-магазин — 14-21 день. Сроки могут меняться в зависимости от сложности и правок.</p>
+                                <p>Продающая страница — 3-5 дней, Чат-бот — 5-7 дней, сайт-визитка — 5-7 дней, интернет-магазин — 14-21 день. Сроки могут меняться в зависимости от сложности и правок.</p>
                             </div>
                         </div>
                     </article>
@@ -702,6 +723,6 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <script src="src/js/main.js?v=20261127-3"></script>
+    <script src="src/js/main.js?v=20261127-4"></script>
 </body>
 </html>

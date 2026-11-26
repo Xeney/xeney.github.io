@@ -22,7 +22,7 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="src/styles/main.css?v=20261127-3">
+    <link rel="stylesheet" href="src/styles/main.css?v=20261127-4">
 
     <link rel="icon" href="./logo.png" type="image/png">
     <link rel="apple-touch-icon" href="./logo.png">
@@ -80,7 +80,7 @@
         "mainEntity": [
             {"@type": "Question", "name": "Сколько стоит сайт-визитка?", "acceptedAnswer": {"@type": "Answer", "text": "Базовая версия — от 5 000 ₽. Цена зависит от количества секций, дизайна, форм и дополнительных функций. Точную смету фиксирую до начала работ."}},
             {"@type": "Question", "name": "Сколько делается сайт-визитка?", "acceptedAnswer": {"@type": "Answer", "text": "Обычно 5–7 дней при готовых материалах. Если нужны тексты, фото или сложный дизайн — срок обсуждаем отдельно."}},
-            {"@type": "Question", "name": "Чем сайт-визитка отличается от лендинга?", "acceptedAnswer": {"@type": "Answer", "text": "Визитка рассказывает о человеке или компании и разных услугах. Лендинг ведёт к одному целевому действию и чаще используется под рекламный трафик."}},
+            {"@type": "Question", "name": "Чем сайт-визитка отличается от продающей страницы?", "acceptedAnswer": {"@type": "Answer", "text": "Визитка рассказывает о человеке или компании и разных услугах. Продающая страница ведёт к одному целевому действию и чаще используется под рекламный трафик."}},
             {"@type": "Question", "name": "Можно ли обновлять сайт самостоятельно?", "acceptedAnswer": {"@type": "Answer", "text": "Да, если нужна админ-панель — подключаю её отдельно. Также могу вносить правки сам в рамках поддержки."}},
             {"@type": "Question", "name": "Что нужно для старта?", "acceptedAnswer": {"@type": "Answer", "text": "Описание услуг, преимуществ и контактов, логотип и фотографии. Если материалов нет — помогу собрать структуру и подготовить тексты."}}
         ]
@@ -113,19 +113,31 @@
                                 <p class="services-menu__label">Сайты</p>
                                 <div class="services-menu__list">
                                     <a href="landing-page.html" class="services-menu__item">
-                                        <span class="services-menu__title">Landing Page</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Продающая страница</span>
+                                            <span class="services-menu__desc">Сайт под рекламу и заявки</span>
+                                        </span>
                                         <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
                                     <a href="sayt-vizitka.html" class="services-menu__item">
-                                        <span class="services-menu__title">Сайт-визитка</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Сайт-визитка</span>
+                                            <span class="services-menu__desc">Коротко о компании и услугах</span>
+                                        </span>
                                         <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#corporate" class="services-menu__item">
-                                        <span class="services-menu__title">Корпоративный сайт</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Корпоративный сайт</span>
+                                            <span class="services-menu__desc">Услуги, кейсы и админка</span>
+                                        </span>
                                         <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#shop" class="services-menu__item">
-                                        <span class="services-menu__title">Интернет-магазин</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Интернет-магазин</span>
+                                            <span class="services-menu__desc">Каталог, корзина и оплата</span>
+                                        </span>
                                         <span class="services-menu__meta">от 15 000 ₽</span>
                                     </a>
                                 </div>
@@ -134,15 +146,24 @@
                                 <p class="services-menu__label">Разработка</p>
                                 <div class="services-menu__list">
                                     <a href="razrabotka-saytov-samara.html#bots" class="services-menu__item">
-                                        <span class="services-menu__title">Telegram-боты</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Telegram-боты</span>
+                                            <span class="services-menu__desc">Заявки и автоматизация в Telegram</span>
+                                        </span>
                                         <span class="services-menu__meta">от 3 000 ₽</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#custom" class="services-menu__item">
-                                        <span class="services-menu__title">Backend и API</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Backend и API</span>
+                                            <span class="services-menu__desc">API, базы данных и CRM</span>
+                                        </span>
                                         <span class="services-menu__meta">от 1 000 ₽/час</span>
                                     </a>
                                     <a href="razrabotka-saytov-samara.html#prices" class="services-menu__item">
-                                        <span class="services-menu__title">Доработка сайта</span>
+                                        <span class="services-menu__body">
+                                            <span class="services-menu__title">Доработка сайта</span>
+                                            <span class="services-menu__desc">Дизайн, адаптив и правки</span>
+                                        </span>
                                         <span class="services-menu__meta">от 1 000 ₽</span>
                                     </a>
                                 </div>
@@ -203,7 +224,7 @@
                 <div class="project-details-grid">
                     <div class="project-detail-card">
                         <h2><i class="fas fa-user"></i> Кому подойдёт</h2>
-                        <p>Фрилансерам, экспертам, мастерам, консультантам и небольшим компаниям, которым нужна понятная страница с услугами и контактами. Хороший вариант, когда лендинг избыточен, а полноценный корпоративный сайт пока не нужен.</p>
+                        <p>Фрилансерам, экспертам, мастерам, консультантам и небольшим компаниям, которым нужна понятная страница с услугами и контактами. Хороший вариант, когда продающая страница избыточна, а полноценный корпоративный сайт пока не нужен.</p>
                     </div>
                     <div class="project-detail-card">
                         <h2><i class="fas fa-list-check"></i> Что на сайте</h2>
@@ -229,8 +250,8 @@
                         <li>Передача доступов и короткая инструкция по управлению.</li>
                     </ul>
 
-                    <h2>Чем сайт-визитка отличается от лендинга</h2>
-                    <p>Лендинг обычно ведёт к одному действию и строится под рекламный трафик. Визитка показывает человека или компанию целиком: несколько услуг, опыт, подход, контакты. Она может принимать трафик из поиска, с визиток, из соцсетей и использоваться как основная точка присутствия в интернете.</p>
+                    <h2>Чем сайт-визитка отличается от продающей страницы</h2>
+                    <p>Продающая страница обычно ведёт к одному действию и строится под рекламный трафик. Визитка показывает человека или компанию целиком: несколько услуг, опыт, подход, контакты. Она может принимать трафик из поиска, с визиток, из соцсетей и использоваться как основная точка присутствия в интернете.</p>
                     <p>Если вы не уверены, какой формат нужен, — напишите. Разберём задачу и предложу вариант, который не заставит переплачивать за лишние страницы.</p>
                 </div>
             </div>
@@ -301,7 +322,7 @@
                 <div class="faq-grid">
                     <article class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-number">01</span><span class="faq-text">Сколько стоит сайт-визитка?</span><span class="faq-icon" aria-hidden="true"><span></span><span></span></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Базовая версия — от 5 000 ₽. Цена зависит от количества секций, дизайна, форм и дополнительных функций. Точную смету фиксирую до начала работ.</p></div></div></article>
                     <article class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-number">02</span><span class="faq-text">Сколько делается сайт-визитка?</span><span class="faq-icon" aria-hidden="true"><span></span><span></span></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Обычно 5–7 дней при готовых материалах. Если нужны тексты, фото или сложный дизайн — срок обсуждаем отдельно.</p></div></div></article>
-                    <article class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-number">03</span><span class="faq-text">Чем сайт-визитка отличается от лендинга?</span><span class="faq-icon" aria-hidden="true"><span></span><span></span></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Визитка рассказывает о человеке или компании и разных услугах. Лендинг ведёт к одному целевому действию и чаще используется под рекламный трафик.</p></div></div></article>
+                    <article class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-number">03</span><span class="faq-text">Чем сайт-визитка отличается от продающей страницы?</span><span class="faq-icon" aria-hidden="true"><span></span><span></span></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Визитка рассказывает о человеке или компании и разных услугах. Продающая страница ведёт к одному целевому действию и чаще используется под рекламный трафик.</p></div></div></article>
                     <article class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-number">04</span><span class="faq-text">Можно ли обновлять сайт самостоятельно?</span><span class="faq-icon" aria-hidden="true"><span></span><span></span></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Да, если нужна админ-панель — подключаю её отдельно. Также могу вносить правки сам в рамках поддержки.</p></div></div></article>
                     <article class="faq-item"><button class="faq-question" aria-expanded="false"><span class="faq-number">05</span><span class="faq-text">Что нужно для старта?</span><span class="faq-icon" aria-hidden="true"><span></span><span></span></span></button><div class="faq-answer"><div class="faq-answer-inner"><p>Описание услуг, преимуществ и контактов, логотип и фотографии. Если материалов нет — помогу собрать структуру и подготовить тексты.</p></div></div></article>
                 </div>
@@ -346,6 +367,6 @@
 
     <a href="tel:+79878166533" class="call-button" aria-label="Позвонить"><i class="fas fa-phone"></i></a>
     <button class="scroll-top" id="scrollTop" aria-label="Наверх"><i class="fas fa-arrow-up"></i></button>
-    <script src="src/js/main.js?v=20261127-3"></script>
+    <script src="src/js/main.js?v=20261127-4"></script>
 </body>
 </html>
