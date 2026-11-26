@@ -17,14 +17,14 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="src/styles/main.css?v=20261127-2" as="style">
+    <link rel="preload" href="src/styles/main.css?v=20261127-3" as="style">
     <link rel="preload" href="logo.png" as="image">
     <link href="https://fonts.cdnfonts.com/css/soyuz-grotesk" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="src/styles/main.css?v=20261127-2">
+    <link rel="stylesheet" href="src/styles/main.css?v=20261127-3">
     
     <link rel="icon" href="./logo.png" type="image/png">
     <link rel="apple-touch-icon" href="./logo.png">
@@ -243,134 +243,59 @@
 
             <nav class="nav" id="nav" aria-label="Основная навигация">
                 <div class="nav-topbar" aria-hidden="true"></div>
-                <a href="#about" class="nav-link">Обо мне</a>
                 <a href="portfolio.html#cases" class="nav-link">Работы</a>
-                <div class="nav-dropdown nav-dropdown--mega">
+                <div class="nav-dropdown nav-dropdown--services">
                     <button type="button" class="nav-link nav-dropdown-toggle" id="servicesToggle" aria-expanded="false" aria-controls="servicesMenu">
                         Услуги
                         <i class="fas fa-chevron-down" aria-hidden="true"></i>
                     </button>
-                    <div class="mega-menu" id="servicesMenu" aria-hidden="true">
-                        <div class="mega-menu__inner">
-                            <div class="mega-menu__group">
-                                <p class="mega-menu__label">Сайты</p>
-                                <div class="mega-menu__list">
-                                    <a href="landing-page.html" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-bullseye" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Landing Page</span>
-                                            <span class="mega-menu__desc">Продающая страница под рекламу и запуск</span>
-                                            <span class="mega-menu__meta">от 5 000 ₽ · 3–5 дней</span>
-                                        </span>
+                    <div class="services-menu" id="servicesMenu" aria-hidden="true">
+                        <div class="services-menu__columns">
+                            <div class="services-menu__group">
+                                <p class="services-menu__label">Сайты</p>
+                                <div class="services-menu__list">
+                                    <a href="landing-page.html" class="services-menu__item">
+                                        <span class="services-menu__title">Landing Page</span>
+                                        <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
-                                    <a href="sayt-vizitka.html" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-id-card" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Сайт-визитка</span>
-                                            <span class="mega-menu__desc">Лаконичный сайт эксперта или компании</span>
-                                            <span class="mega-menu__meta">от 5 000 ₽ · 5–7 дней</span>
-                                        </span>
+                                    <a href="sayt-vizitka.html" class="services-menu__item">
+                                        <span class="services-menu__title">Сайт-визитка</span>
+                                        <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
-                                    <a href="razrabotka-saytov-samara.html#corporate" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-building" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Корпоративный сайт</span>
-                                            <span class="mega-menu__desc">5–7 страниц, каталог услуг и админка</span>
-                                            <span class="mega-menu__meta">от 5 000 ₽ · 7–14 дней</span>
-                                        </span>
+                                    <a href="razrabotka-saytov-samara.html#corporate" class="services-menu__item">
+                                        <span class="services-menu__title">Корпоративный сайт</span>
+                                        <span class="services-menu__meta">от 5 000 ₽</span>
                                     </a>
-                                    <a href="razrabotka-saytov-samara.html#shop" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-bag-shopping" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Интернет-магазин</span>
-                                            <span class="mega-menu__desc">Каталог, корзина, оплата и доставка</span>
-                                            <span class="mega-menu__meta">от 15 000 ₽ · 14–21 день</span>
-                                        </span>
+                                    <a href="razrabotka-saytov-samara.html#shop" class="services-menu__item">
+                                        <span class="services-menu__title">Интернет-магазин</span>
+                                        <span class="services-menu__meta">от 15 000 ₽</span>
                                     </a>
                                 </div>
                             </div>
-                            <div class="mega-menu__group">
-                                <p class="mega-menu__label">Разработка</p>
-                                <div class="mega-menu__list">
-                                    <a href="razrabotka-saytov-samara.html#bots" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Telegram-боты</span>
-                                            <span class="mega-menu__desc">Заявки, FAQ и автоматизация в Telegram</span>
-                                            <span class="mega-menu__meta">от 3 000 ₽ · по задаче</span>
-                                        </span>
+                            <div class="services-menu__group">
+                                <p class="services-menu__label">Разработка</p>
+                                <div class="services-menu__list">
+                                    <a href="razrabotka-saytov-samara.html#bots" class="services-menu__item">
+                                        <span class="services-menu__title">Telegram-боты</span>
+                                        <span class="services-menu__meta">от 3 000 ₽</span>
                                     </a>
-                                    <a href="razrabotka-saytov-samara.html#custom" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-server" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Backend и API</span>
-                                            <span class="mega-menu__desc">API, базы данных и интеграции с CRM</span>
-                                            <span class="mega-menu__meta">от 1 000 ₽/час · по задаче</span>
-                                        </span>
+                                    <a href="razrabotka-saytov-samara.html#custom" class="services-menu__item">
+                                        <span class="services-menu__title">Backend и API</span>
+                                        <span class="services-menu__meta">от 1 000 ₽/час</span>
                                     </a>
-                                    <a href="razrabotka-saytov-samara.html#prices" class="mega-menu__item">
-                                        <span class="mega-menu__icon"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></span>
-                                        <span class="mega-menu__body">
-                                            <span class="mega-menu__title">Доработка сайта</span>
-                                            <span class="mega-menu__desc">Дизайн, адаптив, скорость и формы</span>
-                                            <span class="mega-menu__meta">от 1 000 ₽ · по задаче</span>
-                                        </span>
+                                    <a href="razrabotka-saytov-samara.html#prices" class="services-menu__item">
+                                        <span class="services-menu__title">Доработка сайта</span>
+                                        <span class="services-menu__meta">от 1 000 ₽</span>
                                     </a>
                                 </div>
                             </div>
-                            <a href="#calculator" class="mega-menu__promo">
-                                <span class="mega-menu__promo-top">
-                                    <span class="mega-menu__promo-icon"><i class="fas fa-calculator" aria-hidden="true"></i></span>
-                                    <span class="mega-menu__promo-note">Бесплатно</span>
-                                </span>
-                                <span class="mega-menu__promo-title">Не знаете, что выбрать?</span>
-                                <span class="mega-menu__promo-text">Ответьте на 4 вопроса — покажу ориентир по стоимости и срокам.</span>
-                                <span class="mega-menu__promo-link">Рассчитать стоимость <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
-                            </a>
                         </div>
-                        <div class="mega-menu__footer">
-                            <span class="mega-menu__footer-note"><i class="fas fa-shield-halved" aria-hidden="true"></i> Фиксирую смету до старта</span>
-                            <a href="razrabotka-saytov-samara.html#prices" class="mega-menu__footer-link">Все услуги и цены <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                        <div class="services-menu__footer">
+                            <a href="razrabotka-saytov-samara.html#prices">Все услуги и цены <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                         </div>
                     </div>
                 </div>
                 <a href="#calculator" class="nav-link">Калькулятор</a>
-                <div class="nav-dropdown">
-                    <button type="button" class="nav-link nav-dropdown-toggle" id="moreToggle" aria-expanded="false" aria-controls="moreMenu">
-                        Ещё
-                        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                    </button>
-                    <div class="nav-dropdown-panel" id="moreMenu" aria-hidden="true">
-                        <a href="#testimonials" class="more-menu__item">
-                            <span class="more-menu__icon"><i class="fas fa-star" aria-hidden="true"></i></span>
-                            <span class="more-menu__text">
-                                <span class="more-menu__title">Отзывы</span>
-                                <span class="more-menu__desc">Что говорят клиенты</span>
-                            </span>
-                        </a>
-                        <a href="#faq" class="more-menu__item">
-                            <span class="more-menu__icon"><i class="fas fa-circle-question" aria-hidden="true"></i></span>
-                            <span class="more-menu__text">
-                                <span class="more-menu__title">FAQ</span>
-                                <span class="more-menu__desc">Частые вопросы о работе</span>
-                            </span>
-                        </a>
-                        <a href="portfolio.html#process" class="more-menu__item">
-                            <span class="more-menu__icon"><i class="fas fa-list-check" aria-hidden="true"></i></span>
-                            <span class="more-menu__text">
-                                <span class="more-menu__title">Процесс</span>
-                                <span class="more-menu__desc">Как проходит проект</span>
-                            </span>
-                        </a>
-                        <a href="portfolio.html#certificates" class="more-menu__item">
-                            <span class="more-menu__icon"><i class="fas fa-certificate" aria-hidden="true"></i></span>
-                            <span class="more-menu__text">
-                                <span class="more-menu__title">Сертификаты</span>
-                                <span class="more-menu__desc">Обучение и квалификация</span>
-                            </span>
-                        </a>
-                    </div>
-                </div>
                 <a href="#contact" class="nav-link">Контакты</a>
                 <a href="#contact" class="btn btn-primary nav-cta">
                     <i class="fas fa-paper-plane" aria-hidden="true"></i>
@@ -1276,11 +1201,11 @@
                 
                 <div class="footer-links">
                     <a href="#about">Обо мне</a>
-                    <a href="#work">Работы</a>
-                    <a href="razrabotka-saytov-samara.html">Разработка сайтов</a>
-                    <a href="#services">Услуги</a>
+                    <a href="#testimonials">Отзывы</a>
                     <a href="#faq">FAQ</a>
-                    <a href="#contact">Контакт</a>
+                    <a href="#process">Процесс</a>
+                    <a href="portfolio.html#certificates">Сертификаты</a>
+                    <a href="#contact">Контакты</a>
                 </div>
                 
                 <div class="footer-social">
@@ -1304,6 +1229,6 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <script src="src/js/main.js?v=20261127-2"></script>
+    <script src="src/js/main.js?v=20261127-3"></script>
 </body>
 </html>

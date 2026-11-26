@@ -132,7 +132,7 @@ function closeHeaderDropdowns(except) {
         if (dropdown === except) return;
         dropdown.classList.remove('is-open');
         const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        const panel = dropdown.querySelector('.services-menu');
         if (toggle) toggle.setAttribute('aria-expanded', 'false');
         if (panel) panel.setAttribute('aria-hidden', 'true');
     });
@@ -145,7 +145,7 @@ function initHeaderMenus() {
     const closeDropdown = (dropdown) => {
         dropdown.classList.remove('is-open');
         const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        const panel = dropdown.querySelector('.services-menu');
         if (toggle) toggle.setAttribute('aria-expanded', 'false');
         if (panel) panel.setAttribute('aria-hidden', 'true');
     };
@@ -154,14 +154,14 @@ function initHeaderMenus() {
         closeHeaderDropdowns(dropdown);
         dropdown.classList.add('is-open');
         const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        const panel = dropdown.querySelector('.services-menu');
         if (toggle) toggle.setAttribute('aria-expanded', 'true');
         if (panel) panel.setAttribute('aria-hidden', 'false');
     };
     
     dropdowns.forEach((dropdown) => {
         const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-        const panel = dropdown.querySelector('.mega-menu, .nav-dropdown-panel');
+        const panel = dropdown.querySelector('.services-menu');
         if (!toggle || !panel) return;
         
         toggle.addEventListener('click', (e) => {
