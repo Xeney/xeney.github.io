@@ -306,8 +306,10 @@ void main() {
         };
 
         const reduceMotion = prefersReducedMotion;
+        const isMobile = window.matchMedia('(max-width: 1024px)').matches;
         const view = { width: 1, height: 1, ratio: 1, small: false };
-        const state = { flow: 0, intro: SETTINGS.intro && !reduceMotion ? 0 : 1 };
+        // Mobile starts from the settled frame: no background unfold on load.
+        const state = { flow: 0, intro: SETTINGS.intro && !reduceMotion && !isMobile ? 0 : 1 };
         const waveData = new Float32Array(16);
         let raf = 0;
         let last = 0;

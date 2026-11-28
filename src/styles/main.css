@@ -2035,8 +2035,8 @@
 @media (max-width: 1024px) {
     .hero-silk::after {
         background:
-            radial-gradient(ellipse 100% 60% at 50% 46%, rgba(10, 6, 20, .52) 0%, rgba(10, 6, 20, .4) 52%, rgba(10, 6, 20, .22) 78%, rgba(10, 6, 20, .46) 100%),
-            linear-gradient(180deg, rgba(10, 6, 20, .52) 0%, rgba(10, 6, 20, .14) 30%, rgba(10, 6, 20, .68) 100%);
+            radial-gradient(ellipse at 50% 42%, rgba(10, 6, 20, .16) 0%, rgba(10, 6, 20, .44) 55%, rgba(10, 6, 20, .8) 100%),
+            linear-gradient(180deg, rgba(10, 6, 20, .48) 0%, rgba(10, 6, 20, .12) 34%, rgba(10, 6, 20, .72) 100%);
     }
 
     [data-theme="light"] .hero-silk {
@@ -2045,8 +2045,8 @@
 
     [data-theme="light"] .hero-silk::after {
         background:
-            radial-gradient(ellipse 100% 60% at 50% 46%, rgba(255, 255, 255, .54) 0%, rgba(255, 255, 255, .4) 52%, rgba(255, 255, 255, .2) 78%, rgba(255, 255, 255, .48) 100%),
-            linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .16) 30%, rgba(255, 255, 255, .66) 100%);
+            radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .56) 55%, rgba(255, 255, 255, .82) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .18) 34%, rgba(255, 255, 255, .72) 100%);
     }
 }
 
