@@ -17,7 +17,7 @@
     position: absolute;
     inset: -30% 0 auto;
     height: 620px;
-    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(91, 92, 230, .22) 0%, rgba(82, 39, 255, .08) 48%, transparent 72%);
+    background: radial-gradient(ellipse 60% 60% at 50% 0%, rgba(82, 39, 255, .22) 0%, rgba(82, 39, 255, .08) 48%, transparent 72%);
     pointer-events: none;
 }
 
@@ -124,7 +124,7 @@
     outline: none;
     border-color: rgba(138, 111, 255, .55);
     background: var(--bg-card-hover);
-    box-shadow: 0 0 0 3px rgba(91, 92, 230, .16);
+    box-shadow: 0 0 0 3px rgba(82, 39, 255, .16);
 }
 
 .works-search__clear {

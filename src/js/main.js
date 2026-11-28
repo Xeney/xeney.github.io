@@ -574,24 +574,167 @@ function initFaqToggle() {
 }
 
 // ========================================
-// TESTIMONIALS EXPAND
+// TESTIMONIALS SLIDER
 // ========================================
 function initTestimonials() {
-    const cards = document.querySelectorAll('.testimonial-card');
-    
-    cards.forEach(card => {
-        const toggle = card.querySelector('.testimonial-toggle');
-        const toggleText = card.querySelector('.testimonial-toggle-text');
-        if (!toggle) return;
-        
-        toggle.addEventListener('click', () => {
-            const isExpanded = card.classList.toggle('expanded');
-            toggle.setAttribute('aria-expanded', isExpanded);
-            if (toggleText) {
-                toggleText.textContent = isExpanded ? 'Свернуть' : 'Читать полностью';
-            }
+    const slider = document.getElementById('testimonialSlider');
+    const track = document.getElementById('testimonialTrack');
+    if (!slider || !track) return;
+
+    const slides = Array.from(track.querySelectorAll('.testimonial-slide'));
+    if (slides.length < 2) return;
+
+    const tabs = Array.from(slider.querySelectorAll('.testimonial-tab'));
+    const auto = document.getElementById('testimonialAuto');
+    const viewport = track.parentElement;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const AUTO_DELAY = 6500;
+    let index = 0;
+    let autoTimer = null;
+    let dragging = false;
+    let startX = 0;
+    let lastX = 0;
+    let startOffset = 0;
+    let moved = 0;
+
+    if (auto) {
+        if (reduceMotion) {
+            auto.checked = false;
+            auto.disabled = true;
+        } else if (localStorage.getItem('reviewsAutoplay') === 'off') {
+            auto.checked = false;
+        }
+    }
+
+    const stepWidth = () => slides[0].getBoundingClientRect().width;
+
+    const syncHeight = () => {
+        const height = slides.reduce((max, slide) => Math.max(max, slide.getBoundingClientRect().height), 0);
+        if (height > 0) viewport.style.height = `${height}px`;
+    };
+
+    const setTransform = (offset, animate = true) => {
+        track.style.transition = animate ? '' : 'none';
+        track.style.transform = `translateX(-${offset}px)`;
+    };
+
+    const update = (animate = true) => {
+        setTransform(index * stepWidth(), animate);
+        syncHeight();
+
+        slides.forEach((slide, i) => {
+            slide.setAttribute('aria-hidden', String(i !== index));
         });
+
+        tabs.forEach((tab, i) => {
+            tab.classList.toggle('is-active', i === index);
+            tab.setAttribute('aria-selected', String(i === index));
+        });
+    };
+
+    const go = (nextIndex, animate = true) => {
+        index = (nextIndex + slides.length) % slides.length;
+        update(animate);
+        restartAuto();
+    };
+
+    const stopAuto = () => {
+        if (autoTimer) clearInterval(autoTimer);
+        autoTimer = null;
+    };
+
+    const startAuto = () => {
+        stopAuto();
+        if (!auto?.checked || reduceMotion || document.hidden) return;
+        autoTimer = setInterval(() => {
+            index = (index + 1) % slides.length;
+            update();
+        }, AUTO_DELAY);
+    };
+
+    const restartAuto = () => {
+        if (auto?.checked) startAuto();
+    };
+
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => go(i));
     });
+
+    auto?.addEventListener('change', () => {
+        localStorage.setItem('reviewsAutoplay', auto.checked ? 'on' : 'off');
+        if (auto.checked) {
+            startAuto();
+        } else {
+            stopAuto();
+        }
+    });
+
+    const beginDrag = (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        startX = event.clientX;
+        lastX = event.clientX;
+        moved = 0;
+        startOffset = index * stepWidth();
+        stopAuto();
+        viewport.classList.add('is-dragging');
+        track.style.transition = 'none';
+        viewport.setPointerCapture?.(event.pointerId);
+    };
+
+    const moveDrag = (event) => {
+        if (!dragging) return;
+        lastX = event.clientX;
+        const delta = event.clientX - startX;
+        moved = Math.max(moved, Math.abs(delta));
+        const max = (slides.length - 1) * stepWidth();
+        let offset = startOffset - delta;
+        if (offset < 0) offset *= 0.35;
+        if (offset > max) offset = max + (offset - max) * 0.35;
+        setTransform(offset, false);
+    };
+
+    const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove('is-dragging');
+        const delta = lastX - startX;
+        const threshold = Math.min(70, stepWidth() * 0.16);
+        if (delta < -threshold) {
+            index = Math.min(index + 1, slides.length - 1);
+        } else if (delta > threshold) {
+            index = Math.max(index - 1, 0);
+        }
+        update();
+        restartAuto();
+    };
+
+    viewport.addEventListener('pointerdown', beginDrag);
+    viewport.addEventListener('pointermove', moveDrag);
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+    viewport.addEventListener('lostpointercapture', endDrag);
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            stopAuto();
+        } else {
+            restartAuto();
+        }
+    });
+
+    if ('IntersectionObserver' in window) {
+        const heightObserver = new IntersectionObserver((entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) syncHeight();
+        });
+        heightObserver.observe(viewport);
+    }
+
+    window.addEventListener('resize', () => update(false));
+    window.addEventListener('load', () => update(false));
+    document.fonts?.ready.then(() => update(false));
+    update(false);
+    startAuto();
 }
 
 // ========================================
@@ -608,6 +751,7 @@ function initPriceCalculator() {
     const detailsContainer = document.getElementById('calcDetails');
     const totalEl = document.getElementById('calcTotal');
     const summaryEl = document.getElementById('calcSummary');
+    const counterEl = document.getElementById('calcStepCounter');
 
     let currentStep = 1;
     const totalSteps = steps.length;
@@ -866,6 +1010,10 @@ function initPriceCalculator() {
         steps.forEach(s => s.classList.toggle('active', parseInt(s.getAttribute('data-step'), 10) === currentStep));
         progressSteps.forEach(ps => ps.classList.toggle('active', parseInt(ps.getAttribute('data-step'), 10) <= currentStep));
 
+        if (counterEl) {
+            counterEl.textContent = `${String(currentStep).padStart(2, '0')} / ${String(totalSteps).padStart(2, '0')}`;
+        }
+
         prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
         nextBtn.innerHTML = currentStep === totalSteps
             ? '<i class="fas fa-redo"></i> Пересчитать'
@@ -1083,7 +1231,7 @@ function createParticleBurst(x, y) {
 // ========================================
 function createGrandParticleBurst(x, y) {
     const count = 90;
-    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff', '#c9c0ff', '#a58fff', '#5227ff'];
+    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff', '#7a5cff', '#a58fff', '#5227ff'];
 
     for (let i = 0; i < count; i++) {
         const confetti = document.createElement('span');
@@ -1144,7 +1292,7 @@ function createGrandParticleBurst(x, y) {
 // ========================================
 function createConfettiRain() {
     const count = 180;
-    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff', '#c9c0ff', '#a58fff'];
+    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff', '#7a5cff', '#a58fff'];
     const width = window.innerWidth;
     const height = window.innerHeight;
 
