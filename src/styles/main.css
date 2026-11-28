@@ -1965,54 +1965,66 @@
 }
 
 /* ========================================
-   HERO SILK (desktop)
+   HERO SILK (all screens)
    ======================================== */
 .hero {
     position: relative;
     overflow: hidden;
 }
 
-.hero-silk {
+.hero .hero-particles {
     display: none;
 }
 
-@media (min-width: 1025px) {
-    .hero .hero-particles {
-        display: none;
-    }
+.hero-silk {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
 
-    .hero-silk {
-        position: absolute;
-        inset: 0;
-        z-index: 0;
-        display: block;
-        pointer-events: none;
-    }
+.hero-silk canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
 
-    .hero-silk canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-    }
+.hero-silk::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(10, 6, 20, .82) 0%, rgba(10, 6, 20, .45) 45%, rgba(10, 6, 20, .12) 100%),
+        linear-gradient(180deg, rgba(10, 6, 20, .35) 0%, transparent 25%, transparent 72%, rgba(10, 6, 20, .55) 100%);
+}
 
+[data-theme="light"] .hero-silk {
+    opacity: .5;
+}
+
+[data-theme="light"] .hero-silk::after {
+    background:
+        linear-gradient(90deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .48) 45%, rgba(255, 255, 255, .18) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, transparent 28%, transparent 70%, rgba(255, 255, 255, .5) 100%);
+}
+
+@media (max-width: 1024px) {
     .hero-silk::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
         background:
-            linear-gradient(90deg, rgba(10, 6, 20, .82) 0%, rgba(10, 6, 20, .45) 45%, rgba(10, 6, 20, .12) 100%),
-            linear-gradient(180deg, rgba(10, 6, 20, .35) 0%, transparent 25%, transparent 72%, rgba(10, 6, 20, .55) 100%);
+            radial-gradient(ellipse at 50% 42%, rgba(10, 6, 20, .16) 0%, rgba(10, 6, 20, .44) 55%, rgba(10, 6, 20, .8) 100%),
+            linear-gradient(180deg, rgba(10, 6, 20, .48) 0%, rgba(10, 6, 20, .12) 34%, rgba(10, 6, 20, .72) 100%);
     }
 
     [data-theme="light"] .hero-silk {
-        opacity: .5;
+        opacity: .62;
     }
 
     [data-theme="light"] .hero-silk::after {
         background:
-            linear-gradient(90deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, .48) 45%, rgba(255, 255, 255, .18) 100%),
-            linear-gradient(180deg, rgba(255, 255, 255, .28) 0%, transparent 28%, transparent 70%, rgba(255, 255, 255, .5) 100%);
+            radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .26) 0%, rgba(255, 255, 255, .56) 55%, rgba(255, 255, 255, .82) 100%),
+            linear-gradient(180deg, rgba(255, 255, 255, .5) 0%, rgba(255, 255, 255, .18) 34%, rgba(255, 255, 255, .72) 100%);
     }
 }
 
@@ -2090,4 +2102,78 @@
 
 [data-theme="light"] .cursor-ring.hover {
     border-color: rgba(11, 6, 20, .65);
+}
+
+/* ========================================
+   GLASS KEYCAP (hero visual)
+   ======================================== */
+.keycap-stage {
+    position: relative;
+    width: min(520px, 100%);
+    aspect-ratio: 1 / 1;
+    max-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.keycap-stage::before {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(82, 39, 255, .38) 0%, rgba(82, 39, 255, .1) 46%, transparent 72%);
+    filter: blur(22px);
+    pointer-events: none;
+}
+
+#keycapCanvas {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.keycap-hint {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 2px;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    border-radius: 100px;
+    background: rgba(10, 6, 20, .55);
+    backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, .65);
+    font-size: .7rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.keycap-hint i {
+    color: var(--accent-secondary);
+    font-size: .72rem;
+}
+
+.keycap-stage:hover .keycap-hint {
+    color: #fff;
+    border-color: rgba(138, 111, 255, .45);
+}
+
+@media (max-width: 1024px) {
+    .keycap-stage {
+        display: none;
+    }
 }

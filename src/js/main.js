@@ -920,6 +920,7 @@ function initPriceCalculator() {
 function initHeroParticles() {
     const canvas = document.querySelector('.hero-particles');
     if (!canvas) return;
+    if (document.getElementById('heroSilk')) return;
 
     const ctx = canvas.getContext('2d');
     const hero = canvas.parentElement;

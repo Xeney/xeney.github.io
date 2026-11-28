@@ -241,7 +241,6 @@ void main() {
 
     const init = (container) => {
         if (!container) return;
-        if (!window.matchMedia('(min-width: 1025px)').matches) return;
 
         const canvas = document.createElement('canvas');
         canvas.className = 'silk-canvas';
@@ -374,7 +373,8 @@ void main() {
         const resize = () => {
             const width = Math.max(1, container.clientWidth);
             const height = Math.max(1, container.clientHeight);
-            const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+            const small = window.matchMedia('(max-width: 1024px)').matches;
+            const ratio = Math.min(window.devicePixelRatio || 1, small ? 1.2 : 1.5);
             view.width = width;
             view.height = height;
             view.ratio = ratio;

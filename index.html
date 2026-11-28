@@ -17,14 +17,14 @@
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="src/styles/main.css?v=20261128-3" as="style">
+    <link rel="preload" href="src/styles/main.css?v=20261128-4" as="style">
     <link rel="preload" href="logo.png" as="image">
     <link href="https://fonts.cdnfonts.com/css/soyuz-grotesk" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="src/styles/main.css?v=20261128-3">
+    <link rel="stylesheet" href="src/styles/main.css?v=20261128-4">
     
     <link rel="icon" href="./logo.png" type="image/png">
     <link rel="apple-touch-icon" href="./logo.png">
@@ -370,23 +370,9 @@
                 </div>
                 
                 <div class="hero-visual">
-                    <div class="code-block">
-                        <div class="code-header">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <pre class="code-content"><code><span class="keyword">func</span> <span class="func">main</span>() {
-    <span class="comment">// Создаём будущее</span>
-    result := <span class="build">Build</span>(world)
-    
-    <span class="keyword">if</span> result.Error != <span class="nil">nil</span> {
-        <span class="build">TryAgain</span>()
-    }
-    
-    <span class="comment">// PROFIT!</span>
-    <span class="build">Ship</span>(to: user)
-}</code></pre>
+                    <div class="keycap-stage" id="keycapStage">
+                        <canvas id="keycapCanvas" aria-hidden="true"></canvas>
+                        <span class="keycap-hint"><i class="fas fa-hand-pointer"></i> Наведите и нажмите</span>
                     </div>
                 </div>
             </div>
@@ -1251,7 +1237,8 @@
         <i class="fas fa-arrow-up"></i>
     </button>
 
-    <script src="src/js/main.js?v=20261128-3"></script>
-    <script src="src/js/silk.js?v=20261128-3"></script>
+    <script src="src/js/main.js?v=20261128-4"></script>
+    <script src="src/js/silk.js?v=20261128-4"></script>
+    <script src="src/js/keycap.js?v=20261128-4"></script>
 </body>
 </html>
