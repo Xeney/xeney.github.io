@@ -255,7 +255,25 @@ void main() {
             stencil: false,
             powerPreference: 'high-performance'
         });
-        if (!gl) return;
+        if (!gl) {
+            canvas.remove();
+            container.classList.add('silk-static');
+            return;
+        }
+
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        const rendererInfo = gl.getExtension('WEBGL_debug_renderer_info');
+        const rendererName = rendererInfo ? String(gl.getParameter(rendererInfo.UNMASKED_RENDERER_WEBGL)) : '';
+        const softwareRenderer = /swiftshader|llvmpipe|software|basic render/i.test(rendererName);
+
+        // Software rendering cannot animate this shader without blocking the main thread.
+        // Use a captured frame instead; visitors with a GPU still get the live background.
+        if (prefersReducedMotion || softwareRenderer) {
+            canvas.remove();
+            container.classList.add('silk-static');
+            gl.getExtension('WEBGL_lose_context')?.loseContext();
+            return;
+        }
 
         const fieldProgram = link(gl, FIELD);
         const compositeProgram = link(gl, COMPOSITE);
@@ -287,7 +305,7 @@ void main() {
             gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
         };
 
-        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+        const reduceMotion = prefersReducedMotion;
         const view = { width: 1, height: 1, ratio: 1, small: false };
         const state = { flow: 0, intro: SETTINGS.intro && !reduceMotion ? 0 : 1 };
         const waveData = new Float32Array(16);
@@ -431,18 +449,25 @@ void main() {
         }
     };
 
-    const start = () => {
+    // Keep the first paint cheap: the poster background from CSS is shown immediately,
+    // and the live shader starts only after a real interaction.
+    let started = false;
+    const interactionEvents = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'];
+
+    const startOnce = () => {
+        if (started) return;
+        started = true;
+        interactionEvents.forEach((type) => window.removeEventListener(type, startOnce));
+
         const run = () => init(document.getElementById('heroSilk'));
         if ('requestIdleCallback' in window) {
-            requestIdleCallback(run, { timeout: 700 });
+            requestIdleCallback(run, { timeout: 300 });
         } else {
-            setTimeout(run, 60);
+            setTimeout(run, 0);
         }
     };
 
-    if (document.readyState === 'complete') {
-        start();
-    } else {
-        window.addEventListener('load', start, { once: true });
-    }
+    interactionEvents.forEach((type) => {
+        window.addEventListener(type, startOnce, { once: true, passive: true });
+    });
 })();

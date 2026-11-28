@@ -1982,12 +1982,34 @@
     z-index: 0;
     display: block;
     pointer-events: none;
+    background-image: url("../../assets/img/silk-hero-dark.webp");
+    background-position: center;
+    background-size: cover;
+}
+
+[data-theme="light"] .hero-silk {
+    background-image: url("../../assets/img/silk-hero-light.webp");
+}
+
+@media (max-width: 1024px) {
+    .hero-silk {
+        background-image: url("../../assets/img/silk-hero-dark-mobile.webp");
+    }
+
+    [data-theme="light"] .hero-silk {
+        background-image: url("../../assets/img/silk-hero-light-mobile.webp");
+    }
 }
 
 .hero-silk canvas {
     display: block;
     width: 100%;
     height: 100%;
+}
+
+/* Poster fallback for software WebGL, blocked WebGL and reduced motion. */
+.hero-silk.silk-static canvas {
+    display: none;
 }
 
 .hero-silk::after {
@@ -2102,6 +2124,20 @@
 
 [data-theme="light"] .cursor-ring.hover {
     border-color: rgba(11, 6, 20, .65);
+}
+
+/* Skip rendering work for sections that are far below the fold. */
+.about,
+.work,
+.services,
+.calculator,
+.testimonials,
+.process,
+.certificates,
+.faq,
+.contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
 }
 
 /* ========================================
