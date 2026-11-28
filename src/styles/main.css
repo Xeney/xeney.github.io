@@ -2082,3 +2082,12 @@
 [data-theme="light"] .faq-icon span {
     background: var(--accent);
 }
+
+/* Light theme cursor visibility */
+[data-theme="light"] .cursor-ring {
+    border-color: rgba(11, 6, 20, .45);
+}
+
+[data-theme="light"] .cursor-ring.hover {
+    border-color: rgba(11, 6, 20, .65);
+}
