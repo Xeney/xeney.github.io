@@ -449,25 +449,20 @@ void main() {
         }
     };
 
-    // Keep the first paint cheap: the poster background from CSS is shown immediately,
-    // and the live shader starts only after a real interaction.
-    let started = false;
-    const interactionEvents = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'];
-
-    const startOnce = () => {
-        if (started) return;
-        started = true;
-        interactionEvents.forEach((type) => window.removeEventListener(type, startOnce));
-
+    // The poster is painted immediately; the live shader starts automatically once
+    // the page has loaded, without waiting for a pointer or scroll.
+    const start = () => {
         const run = () => init(document.getElementById('heroSilk'));
         if ('requestIdleCallback' in window) {
-            requestIdleCallback(run, { timeout: 300 });
+            requestIdleCallback(run, { timeout: 400 });
         } else {
-            setTimeout(run, 0);
+            setTimeout(run, 60);
         }
     };
 
-    interactionEvents.forEach((type) => {
-        window.addEventListener(type, startOnce, { once: true, passive: true });
-    });
+    if (document.readyState === 'complete') {
+        requestAnimationFrame(start);
+    } else {
+        window.addEventListener('load', () => requestAnimationFrame(start), { once: true });
+    }
 })();
