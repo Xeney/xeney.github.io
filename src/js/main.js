@@ -475,7 +475,7 @@ function showNotification(message, type) {
                 bottom: 30px;
                 left: 50%;
                 transform: translateX(-50%);
-                background: #1a1a1a;
+                background: #171027;
                 border: 1px solid var(--accent-secondary);
                 padding: 16px 24px;
                 border-radius: 12px;
@@ -489,7 +489,7 @@ function showNotification(message, type) {
             .notification button {
                 background: none;
                 border: none;
-                color: rgba(240,234,220,0.4);
+                color: rgba(255,255,255,0.6);
                 cursor: pointer;
             }
             @keyframes slideUp {
@@ -933,8 +933,8 @@ function initHeroParticles() {
     function getColors() {
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         return {
-            dot: isLight ? 'rgba(10, 10, 10, 0.18)' : 'rgba(240, 234, 220, 0.25)',
-            lineBase: isLight ? 'rgba(10, 10, 10, 0.08)' : 'rgba(240, 234, 220, 0.12)'
+            dot: isLight ? 'rgba(11, 6, 20, 0.18)' : 'rgba(255, 255, 255, 0.45)',
+            lineBase: isLight ? 'rgba(11, 6, 20, 0.08)' : 'rgba(255, 255, 255, 0.18)'
         };
     }
 
@@ -1052,7 +1052,7 @@ function initHeroEasterEgg() {
 
 function createParticleBurst(x, y) {
     const count = 28;
-    const colors = ['#F0EADC', '#d4c0a0', '#c4b090', '#7aaa7e', '#F0EADC'];
+    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff'];
 
     for (let i = 0; i < count; i++) {
         const particle = document.createElement('span');
@@ -1089,7 +1089,7 @@ function createParticleBurst(x, y) {
 // ========================================
 function createGrandParticleBurst(x, y) {
     const count = 90;
-    const colors = ['#F0EADC', '#d4c0a0', '#c4b090', '#7aaa7e', '#ffffff', '#e8dcc8', '#d4af37', '#8b7355'];
+    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff', '#c9c0ff', '#a58fff', '#5227ff'];
 
     for (let i = 0; i < count; i++) {
         const confetti = document.createElement('span');
@@ -1150,7 +1150,7 @@ function createGrandParticleBurst(x, y) {
 // ========================================
 function createConfettiRain() {
     const count = 180;
-    const colors = ['#F0EADC', '#d4c0a0', '#c4b090', '#7aaa7e', '#ffffff', '#e8dcc8', '#d4af37'];
+    const colors = ['#ffffff', '#5227ff', '#8a6fff', '#b3a3ff', '#ffffff', '#c9c0ff', '#a58fff'];
     const width = window.innerWidth;
     const height = window.innerHeight;
 
