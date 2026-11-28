@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeroEasterEgg();
     initButtonParticleEffects();
     initCallButtonReveal();
+    initWorksFilter();
 });
 
 // ========================================
@@ -1196,7 +1197,7 @@ function createConfettiRain() {
 // ========================================
 function initCallButtonReveal() {
     const call = document.querySelector('.call-button');
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero, .works-hero');
     if (!call || !hero || !('IntersectionObserver' in window)) return;
 
     const setHidden = (hidden) => call.classList.toggle('call-button--behind-hero', hidden);
@@ -1210,6 +1211,80 @@ function initCallButtonReveal() {
     }, { threshold: [0, 0.2, 0.6, 1] });
 
     observer.observe(hero);
+}
+
+// ========================================
+// WORKS CATALOG — search and filters
+// ========================================
+function initWorksFilter() {
+    const grid = document.getElementById('worksGrid');
+    const input = document.getElementById('worksSearch');
+    if (!grid || !input) return;
+
+    const cards = Array.from(grid.querySelectorAll('.works-card'));
+    const filterButtons = Array.from(document.querySelectorAll('.works-filter'));
+    const count = document.getElementById('worksCount');
+    const reset = document.getElementById('worksReset');
+    const clear = document.getElementById('worksSearchClear');
+    const empty = document.getElementById('worksEmpty');
+    const emptyReset = document.getElementById('worksEmptyReset');
+    let category = 'all';
+
+    const normalize = (value) => (value || '').toLowerCase().replace(/ё/g, 'е');
+    const pluralize = (n) => {
+        const mod10 = n % 10;
+        const mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return n + ' проект';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return n + ' проекта';
+        return n + ' проектов';
+    };
+
+    const apply = () => {
+        const query = normalize(input.value).trim();
+        let shown = 0;
+
+        cards.forEach((card) => {
+            const matchesCategory = category === 'all' || card.dataset.category === category;
+            const haystack = normalize(card.dataset.search || card.textContent);
+            const matchesQuery = !query || haystack.includes(query);
+            const visible = matchesCategory && matchesQuery;
+            card.hidden = !visible;
+            if (visible) shown += 1;
+        });
+
+        count.textContent = pluralize(shown);
+        empty.hidden = shown !== 0;
+        reset.hidden = !(query || category !== 'all') || shown === 0;
+        clear.hidden = !query;
+    };
+
+    const setCategory = (next) => {
+        category = next;
+        filterButtons.forEach((button) => {
+            button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+        });
+        apply();
+    };
+
+    const resetAll = () => {
+        input.value = '';
+        setCategory('all');
+        input.focus({ preventScroll: true });
+    };
+
+    input.addEventListener('input', apply);
+    filterButtons.forEach((button) => {
+        button.addEventListener('click', () => setCategory(button.dataset.filter));
+    });
+    reset?.addEventListener('click', resetAll);
+    emptyReset?.addEventListener('click', resetAll);
+    clear?.addEventListener('click', () => {
+        input.value = '';
+        apply();
+        input.focus({ preventScroll: true });
+    });
+
+    apply();
 }
 
 // ========================================
