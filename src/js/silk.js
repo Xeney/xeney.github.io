@@ -288,12 +288,13 @@ void main() {
         };
 
         const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-        const view = { width: 1, height: 1, ratio: 1 };
+        const view = { width: 1, height: 1, ratio: 1, small: false };
         const state = { flow: 0, intro: SETTINGS.intro && !reduceMotion ? 0 : 1 };
         const waveData = new Float32Array(16);
         let raf = 0;
         let last = 0;
         let visible = true;
+        let frameNo = 0;
 
         const setShared = (uniforms, width, height, unfold) => {
             gl.uniform2f(uniforms.uView, width, height);
@@ -312,6 +313,7 @@ void main() {
         const render = () => {
             const unfold = ease(state.intro);
             const presence = 1 - Math.pow(1 - state.intro, 3);
+            frameNo += 1;
             gl.bindVertexArray(vao);
 
             gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -319,8 +321,9 @@ void main() {
             gl.clearColor(0, 0, 0, 0);
             gl.clear(gl.COLOR_BUFFER_BIT);
 
-            if (SETTINGS.glow > 0) {
-                sizeTarget(Math.max(1, Math.round(canvas.width / 4)), Math.max(1, Math.round(canvas.height / 4)));
+            if (SETTINGS.glow > 0 && (frameNo % 2 === 1 || target.width === 0)) {
+                const denom = view.small ? 6 : 5;
+                sizeTarget(Math.max(1, Math.round(canvas.width / denom)), Math.max(1, Math.round(canvas.height / denom)));
                 gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
                 gl.viewport(0, 0, target.width, target.height);
                 gl.useProgram(fieldProgram.program);
@@ -355,6 +358,10 @@ void main() {
         const frame = (now) => {
             raf = 0;
             if (!visible || document.hidden) return;
+            if (last && now - last < 1000 / 30 - 2) {
+                raf = requestAnimationFrame(frame);
+                return;
+            }
             const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
             last = now;
             if (!reduceMotion && state.intro < 1) {
@@ -374,12 +381,14 @@ void main() {
             const width = Math.max(1, container.clientWidth);
             const height = Math.max(1, container.clientHeight);
             const small = window.matchMedia('(max-width: 1024px)').matches;
-            const ratio = Math.min(window.devicePixelRatio || 1, small ? 1.2 : 1.5);
+            const ratio = Math.min(window.devicePixelRatio || 1, small ? 1 : 1.25);
             view.width = width;
             view.height = height;
             view.ratio = ratio;
+            view.small = small;
             canvas.width = Math.max(1, Math.round(width * ratio));
             canvas.height = Math.max(1, Math.round(height * ratio));
+            frameNo = 0;
             if (reduceMotion) {
                 state.intro = 1;
                 render();
@@ -422,9 +431,18 @@ void main() {
         }
     };
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => init(document.getElementById('heroSilk')));
+    const start = () => {
+        const run = () => init(document.getElementById('heroSilk'));
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(run, { timeout: 700 });
+        } else {
+            setTimeout(run, 60);
+        }
+    };
+
+    if (document.readyState === 'complete') {
+        start();
     } else {
-        init(document.getElementById('heroSilk'));
+        window.addEventListener('load', start, { once: true });
     }
 })();
