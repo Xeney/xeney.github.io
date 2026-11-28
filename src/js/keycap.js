@@ -652,48 +652,8 @@ void main() {
         });
         ro.observe(root);
 
-        const ptr = { cx: 0, cy: 0, x: 0, y: 0, over: false, down: false, moved: false };
-        const onMove = (e) => {
-            ptr.cx = e.clientX;
-            ptr.cy = e.clientY;
-            ptr.over = true;
-            ptr.moved = true;
-            wake();
-        };
-        const onLeave = () => {
-            ptr.over = false;
-            ptr.down = false;
-            wake();
-        };
-        const onDown = (e) => {
-            ptr.down = true;
-            onMove(e);
-        };
-        const onUp = () => {
-            ptr.down = false;
-            wake();
-        };
-        root.addEventListener('pointerenter', onMove);
-        root.addEventListener('pointermove', onMove);
-        root.addEventListener('pointerleave', onLeave);
-        root.addEventListener('pointerdown', onDown);
-        window.addEventListener('pointerup', onUp);
-        window.addEventListener('pointercancel', onLeave);
-
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-        const state = {
-            t: 0,
-            press: 0,
-            pv: 0,
-            over: 0,
-            rest: 0,
-            lx: 0,
-            ly: 0,
-            lvx: 0,
-            lvy: 0,
-            gx: 0,
-            gy: 0
-        };
+        const state = { t: 0 };
         let raf = 0;
         let last = 0;
         let visible = true;
@@ -728,13 +688,6 @@ void main() {
             if (!reducedMotion) state.t += dt * 1;
             if (reducedMotion) state.t = 0;
 
-            if (ptr.moved) {
-                ptr.moved = false;
-                const r = root.getBoundingClientRect();
-                ptr.x = clampN(((ptr.cx - r.left) / Math.max(1, r.width)) * 2 - 1, -1, 1);
-                ptr.y = clampN(1 - ((ptr.cy - r.top) / Math.max(1, r.height)) * 2, -1, 1);
-            }
-
             const e = clampN(A.elevation, 5, 85) * D2R;
             const ce = Math.cos(e);
             const se = Math.sin(e);
@@ -747,61 +700,14 @@ void main() {
             const sizePx = Math.max(20, Math.min(440, cssH * 0.9, (cssW * 0.9 * hU) / wU));
             const pxU = (sizePx * scale) / hU;
 
-            const on = ptr.over;
-            const hv = 1;
-            const keyR = Math.max(10, sizePx * 0.5);
-            const kx = ((ptr.x * 0.5 + 0.5) * cssW - cssW * 0.5) / keyR;
-            const ky = ((ptr.y * 0.5 + 0.5) * cssH - cssH * 0.5) / keyR;
-            const dist = Math.hypot(kx, ky);
-            const near = on ? Math.exp(-Math.pow(Math.max(0, dist - 1) / 1.6, 2)) : 0;
-            const restOn = on && dist < 1.05 ? 1 : 0;
-            const tx = on ? clampN(kx / 1.3, -1, 1) * near : 0;
-            const ty = on ? clampN(ky / 1.3, -1, 1) * near : 0;
-            const ks = 1 - Math.exp(-dt * 6);
-            state.over += (near - state.over) * ks;
-            state.rest += (restOn - state.rest) * (1 - Math.exp(-dt * 9));
-            const w0 = 7;
-            state.lvx += (w0 * w0 * (tx - state.lx) - 2 * w0 * state.lvx) * dt;
-            state.lvy += (w0 * w0 * (ty - state.ly) - 2 * w0 * state.lvy) * dt;
-            state.lx += state.lvx * dt;
-            state.ly += state.lvy * dt;
-            const kf = 1 - Math.exp(-dt * 14);
-            state.gx += ((on ? ptr.x : 0) - state.gx) * kf;
-            state.gy += ((on ? ptr.y : 0) - state.gy) * kf;
-
-            const interval = Math.max(2, A.pressInterval);
-            const ph = state.t % interval;
-            let drive = -1;
-            if (!reducedMotion && ph < 0.2) drive = ph < 0.12 ? bezier(0.55, 0, 1, 0.45, ph / 0.12) : 1;
-            const target = reducedMotion ? 0 : ptr.down ? 1 : state.rest * 0.32;
-            if (reducedMotion) {
-                state.press = 0;
-                state.pv = 0;
-            } else if (drive >= 0 && drive >= state.press) {
-                state.press = drive;
-                state.pv = 0;
-            } else {
-                const k0 = 14;
-                const z = clampN(A.pressDamping, 5, 200) / 100;
-                const n = 4;
-                const hs = dt / n;
-                for (let i = 0; i < n; i++) {
-                    const a = -k0 * k0 * (state.press - target) - 2 * z * k0 * state.pv;
-                    state.pv += a * hs;
-                    state.press += state.pv * hs;
-                }
-            }
-
             const Pd = Math.max(0.5, A.driftPeriod / 1000);
             const T = state.t;
-            const lean = state.over;
-            const calm = 1 - 0.65 * clampN(state.over, 0, 1);
-            const yaw = A.turn + A.tiltRange * calm * Math.sin((2 * Math.PI * T) / Pd) + lean * 30 * state.lx;
-            const nod = A.nodRange * calm * Math.sin((2 * Math.PI * T) / (Pd * 0.75)) - lean * 18 * state.ly + A.pressTilt * state.press;
-            const bob = hU * (A.bobAmount / 100) * Math.sin((2 * Math.PI * T) / (Pd * 0.5)) * calm;
-            const lift = hU * 0.05 * Math.max(0, state.over - state.rest);
-            const pull = 0.1 * bw * state.lx * lean;
-            const drop = hU * (A.pressDepth / 100) * state.press;
+            const yaw = A.turn + A.tiltRange * Math.sin((2 * Math.PI * T) / Pd);
+            const nod = A.nodRange * Math.sin((2 * Math.PI * T) / (Pd * 0.75));
+            const bob = hU * (A.bobAmount / 100) * Math.sin((2 * Math.PI * T) / (Pd * 0.5));
+            const lift = 0;
+            const pull = 0;
+            const drop = 0;
 
             const cy = Math.cos(yaw * D2R);
             const sy = Math.sin(yaw * D2R);
@@ -818,11 +724,10 @@ void main() {
             inv[8] = cx * cy;
 
             const face = 2 * tw;
-            const textPx = 440;
             if (legendDirty && legendCtx) uploadLegend();
 
             const ior = clampN(A.ior, 100, 250) / 100;
-            const sp = (60 / 50) * 0.09 * (1 + 0.4 * clampN(state.press, 0, 1)) * (1 + 0.7 * state.over);
+            const sp = (60 / 50) * 0.09;
 
             const W = canvas.width;
             const H = canvas.height;
@@ -849,7 +754,7 @@ void main() {
             const wall = (A.wall / 100) * bw;
             gl.uniform2f(slot.uWall, wall, wall > 0 ? hh - dish - wall : 0);
             gl.uniform2f(slot.uIor, ior, sp);
-            gl.uniform1f(slot.uEnvRot, 22 * D2R * Math.sin((2 * Math.PI * T) / (A.lightPeriod / 1000)) + lean * 0.4 * state.lx);
+            gl.uniform1f(slot.uEnvRot, 22 * D2R * Math.sin((2 * Math.PI * T) / (A.lightPeriod / 1000)));
             const c0 = toRgb(A.light1Color, [1, .35, .16]);
             const c1 = toRgb(A.light2Color, [1, .25, .66]);
             const c2 = toRgb(A.light3Color, [.23, .36, 1]);
@@ -863,13 +768,13 @@ void main() {
             gl.uniform3fv(slot.uKeyCol, keyc);
             gl.uniform2f(slot.uKeyDir, A.keyAngle * D2R, A.keyHeight * D2R);
             const ptrPx = Math.max(8, sizePx * scale * 0.32);
-            gl.uniform3f(slot.uPtr, (state.gx * .5 + .5) * W, (state.gy * .5 + .5) * H, ptrPx);
-            gl.uniform1f(slot.uPtrGain, reducedMotion ? 0 : state.over);
-            gl.uniform4f(slot.uPL, state.lx * .7, state.ly * .35, reducedMotion ? 0 : state.over, 0);
-            gl.uniform1f(slot.uLight, (A.lightIntensity / 100) * 2.7 * (1 + 0.3 * state.over));
-            gl.uniform1f(slot.uRim, (A.rimStrength / 100) * .8 * (1 + .3 * clampN(state.press, 0, 1)) * (1 + .35 * state.over));
+            gl.uniform3f(slot.uPtr, W * 0.5, H * 0.5, ptrPx);
+            gl.uniform1f(slot.uPtrGain, 0);
+            gl.uniform4f(slot.uPL, 0, 0, 0, 0);
+            gl.uniform1f(slot.uLight, (A.lightIntensity / 100) * 2.7);
+            gl.uniform1f(slot.uRim, (A.rimStrength / 100) * .8);
             gl.uniform1f(slot.uRimPow, Math.max(.5, A.rimPower / 10));
-            gl.uniform1f(slot.uGlow, (A.glow / 100) * .6 * (1 + .5 * state.over));
+            gl.uniform1f(slot.uGlow, (A.glow / 100) * .6);
             gl.uniform3f(slot.uLegendCol, 1, 1, 1);
             gl.uniform1f(slot.uLegendSize, face);
             gl.uniform1f(slot.uLegLod, Math.max(0, Math.log2(((PRINT_TEX / face) * .75) / Math.max(1e-3, pxU))));
