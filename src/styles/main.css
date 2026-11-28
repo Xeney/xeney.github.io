@@ -2478,3 +2478,28 @@
         overflow-wrap: break-word;
     }
 }
+
+/* ========================================
+   FLOATING CALL BUTTON
+   ======================================== */
+.call-button {
+    transition: transform .2s ease, opacity .25s ease, visibility .25s ease;
+}
+
+.call-button.call-button--behind-hero {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(.9);
+}
+
+.call-button.call-button--behind-hero::after,
+.call-button.call-button--behind-hero i {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .call-button {
+        transition: none;
+    }
+}

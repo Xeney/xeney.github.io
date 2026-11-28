@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHeroParticles();
     initHeroEasterEgg();
     initButtonParticleEffects();
+    initCallButtonReveal();
 });
 
 // ========================================
@@ -1188,6 +1189,27 @@ function createConfettiRain() {
             easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
         }).onfinish = () => confetti.remove();
     }
+}
+
+// ========================================
+// CALL BUTTON — reveal after hero
+// ========================================
+function initCallButtonReveal() {
+    const call = document.querySelector('.call-button');
+    const hero = document.querySelector('.hero');
+    if (!call || !hero || !('IntersectionObserver' in window)) return;
+
+    const setHidden = (hidden) => call.classList.toggle('call-button--behind-hero', hidden);
+
+    // Hide before the observer's first callback so the button never flashes over the hero.
+    setHidden(true);
+
+    const observer = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1];
+        setHidden(entry.isIntersecting && entry.intersectionRatio >= 0.2);
+    }, { threshold: [0, 0.2, 0.6, 1] });
+
+    observer.observe(hero);
 }
 
 // ========================================
