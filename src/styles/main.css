@@ -4500,3 +4500,197 @@
         gap: 8px;
     }
 }
+
+/* ========================================
+   MOBILE LITE — fewer blocks, faster load
+   Desktop layout is intentionally untouched.
+   ======================================== */
+.faq-kicker-short {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+
+    .tech-strip,
+    .noise-overlay {
+        display: none;
+    }
+
+    .header.scrolled {
+        background: rgba(10, 6, 20, .94);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    [data-theme="light"] .header.scrolled {
+        background: rgba(255, 255, 255, .95);
+    }
+
+    /* About: keep the portrait, intro and numbers */
+    .about .achievements-list,
+    .about .about-text > p:not(.lead) {
+        display: none;
+    }
+
+    .about-highlights {
+        margin-bottom: 22px;
+    }
+
+    /* Works: four featured cases, the rest live in the portfolio */
+    .work-card:nth-child(n+5) {
+        display: none;
+    }
+
+    .work-grid {
+        gap: 18px;
+    }
+
+    .work-cta {
+        margin-top: 28px;
+    }
+
+    /* Services: keep all prices, remove descriptions */
+    .svc-body p {
+        display: none;
+    }
+
+    .svc-row {
+        padding: 14px 0;
+    }
+
+    /* Calculator: less intro text before the tool */
+    .calculator-subtitle {
+        display: none;
+    }
+
+    .calculator {
+        padding-top: 64px;
+    }
+
+    /* Testimonials: remove the oversized decorative quote */
+    .testimonial-quote-mark {
+        display: none;
+    }
+
+    /* Process: compact 2×2, no paragraphs */
+    .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        max-width: none;
+        margin: 0;
+    }
+
+    .process-step {
+        display: block;
+        padding: 16px 12px;
+        text-align: center;
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+    }
+
+    .process-step p {
+        display: none;
+    }
+
+    .process-marker {
+        width: 46px;
+        height: 46px;
+        margin: 0 auto 10px;
+        border-width: 1px;
+    }
+
+    .process-icon {
+        font-size: 1rem;
+    }
+
+    .process-number {
+        right: -5px;
+        bottom: -5px;
+        width: 22px;
+        height: 22px;
+        font-size: .62rem;
+    }
+
+    .process-step h3 {
+        margin: 0;
+        font-size: .88rem;
+        line-height: 1.3;
+    }
+
+    /* Certificates: year + title only */
+    .award-row {
+        grid-template-columns: 40px 34px minmax(0, 1fr);
+        align-items: center;
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+    .award-year {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: .95rem;
+        color: var(--accent-secondary);
+        -webkit-text-stroke: 0;
+    }
+
+    .award-icon {
+        grid-column: 2;
+        grid-row: 1;
+        width: 34px;
+        height: 34px;
+        font-size: 10px;
+    }
+
+    .award-body {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .award-body p,
+    .award-open {
+        display: none;
+    }
+
+    .award-body h3 {
+        margin-bottom: 2px;
+        font-size: .88rem;
+        line-height: 1.3;
+    }
+
+    .award-org {
+        margin-bottom: 2px;
+        font-size: 7px;
+    }
+
+    /* FAQ: five key questions, the rest via the contact link */
+    .faq-item:nth-child(n+6) {
+        display: none;
+    }
+
+    .faq-kicker-full {
+        display: none;
+    }
+
+    .faq-kicker-short {
+        display: inline;
+    }
+}
+
+@media (max-width: 768px) {
+    .scroll-top {
+        display: none !important;
+    }
+
+    .call-button i {
+        animation: none;
+    }
+
+    .call-button::after {
+        animation: none;
+        opacity: .18;
+    }
+}

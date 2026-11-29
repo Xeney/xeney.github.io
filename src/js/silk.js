@@ -454,7 +454,16 @@ void main() {
     // The poster is painted immediately; the live shader starts automatically once
     // the page has loaded, without waiting for a pointer or scroll.
     const start = () => {
-        const run = () => init(document.getElementById('heroSilk'));
+        const hero = document.getElementById('heroSilk');
+        if (!hero) return;
+
+        // Mobile keeps the captured Silk frame: no WebGL loop, no extra GPU work.
+        if (window.matchMedia('(max-width: 1024px)').matches) {
+            hero.classList.add('silk-static');
+            return;
+        }
+
+        const run = () => init(hero);
         if ('requestIdleCallback' in window) {
             requestIdleCallback(run, { timeout: 400 });
         } else {
