@@ -4510,23 +4510,9 @@
 }
 
 @media (max-width: 768px) {
-    :root {
-        --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-    }
-
     .tech-strip,
     .noise-overlay {
         display: none;
-    }
-
-    .header.scrolled {
-        background: rgba(10, 6, 20, .94);
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-    }
-
-    [data-theme="light"] .header.scrolled {
-        background: rgba(255, 255, 255, .95);
     }
 
     /* About: keep the portrait, intro and numbers */
@@ -4677,20 +4663,5 @@
 
     .faq-kicker-short {
         display: inline;
-    }
-}
-
-@media (max-width: 768px) {
-    .scroll-top {
-        display: none !important;
-    }
-
-    .call-button i {
-        animation: none;
-    }
-
-    .call-button::after {
-        animation: none;
-        opacity: .18;
     }
 }
