@@ -392,7 +392,7 @@ function initFormSubmit() {
         
         groups.forEach(g => {
             const input = g.querySelector('input, textarea');
-            if (input && !input.value.trim()) {
+            if (input && input.required && !input.value.trim()) {
                 g.classList.add('invalid');
                 valid = false;
             } else {
@@ -414,10 +414,13 @@ function initFormSubmit() {
             const formData = new FormData(form);
             const name = formData.get('name');
             const contact = formData.get('contact');
-            const message = formData.get('message');
-            
+            const message = String(formData.get('message') || '').trim();
+
+            let bodyText = `Имя: ${name}\nКонтакт: ${contact}`;
+            if (message) bodyText += `\n\nСообщение:\n${message}`;
+
             const subject = encodeURIComponent(`Портфолио: сообщение от ${name}`);
-            const body = encodeURIComponent(`Имя: ${name}\nКонтакт: ${contact}\n\nСообщение:\n${message}`);
+            const body = encodeURIComponent(bodyText);
             
             showNotification('Почтовый клиент открыт! Нажмите «Отправить».', 'success');
             createConfettiRain();
