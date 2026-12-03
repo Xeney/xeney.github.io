@@ -4665,3 +4665,19 @@
         display: inline;
     }
 }
+
+.testimonial-author-link {
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(138, 111, 255, .32);
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.testimonial-author-link:hover {
+    color: var(--accent-secondary);
+    border-color: var(--accent-secondary);
+}
+
+[data-theme="light"] .testimonial-author-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
